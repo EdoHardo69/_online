@@ -1,0 +1,364 @@
+/* Some Cosmic Business — site styles */
+@font-face{font-family:"Jost";font-style:normal;font-display:swap;font-weight:100 900;
+  src:url("../fonts/jost-cyrillic-wght-normal.woff2") format("woff2-variations"),url("../fonts/jost-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Jost";font-style:normal;font-display:swap;font-weight:100 900;
+  src:url("../fonts/jost-latin-ext-wght-normal.woff2") format("woff2-variations"),url("../fonts/jost-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Jost";font-style:normal;font-display:swap;font-weight:100 900;
+  src:url("../fonts/jost-latin-wght-normal.woff2") format("woff2-variations"),url("../fonts/jost-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{--bg:#111110;--fg:#ECEAE2;--fg2:#9A988E;--line:#2E2E2B;--pad:clamp(20px,4vw,56px);--missing:#FFC857}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Jost",system-ui,sans-serif;font-weight:400;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+img,video{display:block}
+.caps,.kicker{text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:clamp(12px,.95vw,14px);line-height:1.35}
+.kicker{margin:0;color:var(--fg)}
+.kicker em{font-style:normal;color:var(--fg2);margin-left:.4em}
+.missing{color:var(--missing)}
+
+/* nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+  padding:24px var(--pad);gap:24px}
+.brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(14px,1.15vw,17px);white-space:nowrap}
+.nav nav{display:flex;gap:clamp(18px,2.4vw,40px);flex-wrap:wrap;justify-content:flex-end}
+.nav nav a{text-transform:uppercase;letter-spacing:.05em;font-size:clamp(14px,1.15vw,17px);font-weight:700;opacity:.85;transition:opacity .2s}
+.nav nav a:hover,.nav nav a[aria-current]{opacity:1}
+.nav nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.home .nav .brand{visibility:hidden}
+
+/* home: reel */
+/* the opening stops short of the screen's bottom so the first film already shows below it: an invitation to scroll */
+.reel{--peek:clamp(120px,22vw,30vh);position:relative;height:calc(100vh - var(--peek));height:calc(100svh - var(--peek));min-height:420px;overflow:hidden;background:#000}
+.reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .fade,.player .fade{opacity:0;transition:opacity 1.6s ease}
+.reel .fade.on,.player .fade.on{opacity:1}
+.reel .fade.zoom,.player .fade.zoom{animation:reelzoom 8s linear forwards}
+@keyframes reelzoom{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+@media (prefers-reduced-motion:reduce){.reel .fade.zoom,.player .fade.zoom{animation:none}}
+.reel::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.08),rgba(0,0,0,.45))}
+.reel h1{position:absolute;inset:0;z-index:2;display:grid;place-items:center;margin:0;padding:0 var(--pad) 0 calc(var(--pad) + .28em);
+  font-weight:700;font-size:clamp(30px,4.6vw,80px);letter-spacing:.28em;text-transform:uppercase;text-align:center;line-height:1.1;
+  text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.cue{position:absolute;z-index:2;left:50%;bottom:30px;width:2px;height:52px;background:linear-gradient(var(--fg),transparent);
+  opacity:.7;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(0);opacity:.25}50%{transform:translateY(8px);opacity:.85}}
+.tag{position:absolute;z-index:3;right:12px;bottom:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--missing)}
+.reel-tag{right:var(--pad);bottom:24px}
+
+/* home: film rows. Kicker + title + button stick near the top while the loop scrolls underneath (phcfilms.com) */
+.films{display:flex;flex-direction:column;gap:clamp(6px,.7vw,12px);padding:clamp(6px,.7vw,12px) 0}
+.row{--stick:clamp(16px,2.2vw,32px);display:block;position:relative;aspect-ratio:2560/898;background:#0a0a0a;padding-top:var(--stick);overflow:clip;cursor:pointer}
+.row video,.row img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.6s cubic-bezier(.2,.7,.2,1)}
+.row:hover video,.row:hover img{scale:1.03}
+.row::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,0) 62%),radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(0,0,0,.28) 100%)}
+.row .label{position:sticky;top:var(--stick);z-index:2;display:flex;flex-direction:column;align-items:flex-start;
+  gap:clamp(8px,1vw,14px);padding:0 var(--pad);pointer-events:none}
+.row .kicker{max-width:80ch;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.row h2{margin:0;max-width:16ch;font-weight:700;font-size:clamp(26px,4.4vw,76px);line-height:.95;letter-spacing:.01em;
+  text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.3),0 2px 28px rgba(0,0,0,.5)}
+.row h2.long{font-size:clamp(22px,3vw,52px);max-width:26ch}   /* 30 Dec 2026: very long titles smaller */
+.btn{display:inline-block;border:2px solid var(--fg);padding:8px 16px 7px;font:inherit;font-size:clamp(12px,.95vw,14px);letter-spacing:.08em;color:var(--fg);
+  text-transform:uppercase;font-weight:700;background:rgba(17,17,16,.15);cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn[disabled]:hover{background:none;color:var(--fg)}
+/* test: stills that cross-fade while scrolling (phcfilms.com) */
+.row.fades img{opacity:0;will-change:opacity}
+.row.fades img:first-child{opacity:1}
+
+/* pages */
+.page{padding:114px var(--pad) 88px;max-width:1500px;margin:0 auto}
+
+/* film page: player, then one column of text under it */
+.player{position:relative;margin:0 auto;background:#000;width:min(100%,calc(78vh * var(--ar)));aspect-ratio:var(--ar)}
+.player img,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+/* film with nothing to play yet: its stills cross-fade behind "Trailer coming soon" */
+.player .reel-stills{position:absolute;inset:0;overflow:hidden}
+.player .soon{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,.28),rgba(0,0,0,.5))}
+.player .soon span{color:#ECEAE2;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(14px,1.5vw,22px);text-shadow:0 1px 18px rgba(0,0,0,.6)}
+.player .ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:rgba(0,0,0,.45);
+  font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--missing)}
+.player .ph i{width:0;height:0;border-left:26px solid #ECEAE2;border-top:15px solid transparent;border-bottom:15px solid transparent;opacity:.9}
+.film-info{max-width:1180px;margin:clamp(35px,4.4vw,63px) auto 0}
+.film-info h1{margin:11px 0 0;font-weight:700;font-size:clamp(34px,4.2vw,66px);letter-spacing:.01em;text-transform:uppercase;line-height:.95}
+.film-info h1.long{font-size:clamp(26px,3vw,48px)}   /* 30 Dec 2026: very long titles smaller */
+.film-info .orig{margin:9px 0 0;color:var(--fg2);font-size:clamp(15px,1.1vw,18px)}
+.synopsis{margin:clamp(19px,2.11vw,30px) 0 0;font-size:clamp(16px,1.2vw,19px);line-height:1.55;font-weight:400;max-width:40em}
+.film-head{display:grid;gap:clamp(25px,3.96vw,70px);align-items:start}
+.film-head.with-poster{grid-template-columns:minmax(0,1fr) clamp(250px,23.5vw,340px)}
+/* the poster (and its credit) take the height of the text next to it (kicker to credits) and never push the line below */
+.poster-cell{position:relative;align-self:stretch;min-height:clamp(320px,29vw,440px)}   /* short text (no synopsis yet): the poster keeps a decent size */
+.poster-fit{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
+.film-poster{display:block;flex:0 1 auto;min-height:0;width:auto;max-width:100%;height:auto;object-fit:contain;object-position:center top;
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,.32))}
+.poster-credit{flex:none;margin:9px 0 0;text-align:center;white-space:nowrap;color:var(--fg2);font-size:9.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;line-height:1.5}
+.poster-credit b{color:var(--fg);font-weight:700}
+.credits{margin-top:clamp(23px,2.46vw,35px);color:var(--fg2);font-size:clamp(12px,.9vw,14px);font-weight:500;letter-spacing:.05em;text-transform:uppercase;line-height:1.85}
+.credits b{color:var(--fg);font-weight:700}
+.people{display:grid;gap:clamp(19px,2.64vw,42px);margin-top:clamp(30px,3.34vw,49px);padding-top:clamp(18px,1.76vw,25px);border-top:1px solid var(--line)}
+.people .kicker{color:var(--fg2);margin:0 0 12px;font-size:11px}
+.crew{margin:0;font-size:13.5px;line-height:1.3}
+.crew div{break-inside:avoid;margin:0 0 10px}
+.crew dt{color:var(--fg2);font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin:0 0 2px}
+.crew dd{margin:0}
+.crew.cols{column-gap:clamp(16px,1.94vw,32px)}.crew.c2{columns:2}.crew.c3{columns:3}
+@media (max-width:900px){.people[style]{grid-template-columns:1fr!important}.film-head.with-poster{grid-template-columns:1fr}.poster-cell{position:static}.poster-fit{position:static;width:min(60%,280px)}.film-poster{width:100%}.poster-credit{white-space:normal}.crew.c2,.crew.c3{columns:2}}
+.stills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,0.88vw,14px);margin-top:clamp(39px,4.84vw,77px)}
+.stills img{width:100%;height:auto}
+.next{display:flex;justify-content:flex-end;margin-top:clamp(56px,7.04vw,106px);padding-top:23px;border-top:1px solid var(--line)}
+.next a{display:inline-flex;align-items:baseline;gap:clamp(12px,1.1vw,18px);max-width:100%}
+.next a .kicker{flex:none}
+.next a .t{text-align:right;font-weight:700;letter-spacing:.01em;text-transform:uppercase;font-size:clamp(20px,2.2vw,34px);line-height:.95}
+.next a:hover{opacity:.8}
+
+/* we do stuff */
+.statement{min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;max-width:1240px;margin:0 auto;padding:96px var(--pad)}
+.statement .big{margin:12px 0 0;font-size:clamp(30px,4.2vw,68px);line-height:1.06;font-weight:700}
+.statement .small{margin:32px 0 0;color:var(--fg2);font-size:clamp(17px,1.5vw,22px);line-height:1.6;max-width:40em}
+
+.statement .bio{margin:0;font-size:clamp(20px,2vw,32px);line-height:1.35;text-wrap:balance}
+.statement .bio + .bio{margin-top:.8em}
+.statement .cta{margin:clamp(26px,2.6vw,38px) 0 0}
+.statement .mail{font-size:clamp(17px,1.4vw,21px);letter-spacing:.02em;color:var(--pop,#FFC857);transition:opacity .2s}   /* 30 Dec 2026: the site's yellow, no underline */
+.statement .mail:hover{opacity:.75}
+
+/* olive branches: kind first (awards, Oscar, EFA, selections), then film */
+.olive{max-width:1340px}
+.kind{padding-top:clamp(9px,1.32vw,18px)}
+.kind + .kind{margin-top:clamp(56px,7.04vw,106px);border-top:1px solid var(--line);padding-top:clamp(25px,2.64vw,35px)}
+.kind h2{margin:0 0 clamp(23px,2.64vw,35px);font-weight:700;font-size:min(84px,5vw,calc((min(100vw,1340px) - 2 * var(--pad)) / 17));letter-spacing:.01em;text-transform:uppercase;line-height:.92;white-space:nowrap}
+.by-film + .by-film{margin-top:clamp(30px,3.52vw,49px)}
+.by-film .kicker{margin-bottom:16px;color:var(--fg2)}
+/* Oscar-qualifying with the EFA-qualifying list as a small sub-section in the free space bottom right */
+.kind.has-sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}
+.kind.has-sub > *{grid-column:1/-1}
+.kind.has-sub > .by-film.last{grid-column:1}
+.kind.has-sub > .sub{grid-column:2;align-self:start;margin-top:clamp(30px,3.52vw,49px)}
+.sub h3{margin:0 0 14px;font-weight:700;font-size:clamp(17px,1.6vw,24px);letter-spacing:.01em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.sub .by-film .kicker{margin-bottom:12px}
+@media (max-width:760px){.kind.has-sub > .by-film.last,.kind.has-sub > .sub{grid-column:1/-1}}
+/* awards section, centred (test) */
+.kind.awards{text-align:center}
+.kind.awards .wins li{justify-items:center}
+.kind.awards .wins b{justify-self:center}
+/* awards: rows of 3 (2, 1 on small screens) with the last, unfinished row centred */
+.kind.awards .wins{--n:3;display:flex;flex-wrap:wrap;justify-content:center}
+.kind.awards .wins li{flex:0 0 calc((100% - (var(--n) - 1) * 35px) / var(--n))}
+@media (max-width:900px){.kind.awards .wins{--n:2}}
+@media (max-width:760px){.kind.awards .wins{--n:1}}
+.wins{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px 35px}
+.wins li{display:grid;gap:4px}
+/* awards in gold foil with a soft glow. site.js runs waves of light over all of them together, heading 45° down-right (band, glow, small lift) */
+.wins b{justify-self:start;font-size:clamp(17px,1.4vw,21px);font-weight:700;line-height:1.2;color:#E9BE52;
+  background-image:linear-gradient(135deg,rgba(255,255,255,0) 0%,rgba(255,250,232,0) 30%,#FFFFFF 50%,rgba(255,250,232,0) 70%,rgba(255,255,255,0) 100%),
+    linear-gradient(180deg,var(--gold1,#FFF0B3) 0%,var(--gold2,#F2C94C) 32%,var(--gold3,#B5852A) 56%,#F6D77A 78%,#D9A53B 100%);
+  background-size:360px 100%,100% 100%;background-position:-9999px 0,0 0;background-repeat:repeat-x,no-repeat;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 7px rgba(255,190,60,.28))}
+.wins span{color:var(--fg2);font-size:14.5px;line-height:1.4}
+.list{list-style:none;margin:0;padding:0;columns:3 240px;column-gap:39px}
+.list li{break-inside:avoid;font-size:16px;line-height:1.45;padding:0 0 9px}
+.list li span{color:var(--fg2)}
+.list.q{columns:2 380px}
+.list.q li{font-size:clamp(17px,1.36vw,20px);font-weight:700;line-height:1.25;padding-bottom:12px;white-space:nowrap}
+.list.q li span{font-weight:400;font-size:15px}
+
+/* contact */
+.contact{max-width:1100px}
+.contact h1{margin:11px 0 0;font-weight:700;font-size:clamp(38px,5.6vw,92px);letter-spacing:.01em;text-transform:uppercase;line-height:.92}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.76vw,23px);margin-top:clamp(30px,3.52vw,49px)}
+.form label{display:grid;gap:7px}
+.form label span{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fg2)}
+.form .wide,.form .send{grid-column:1/-1}
+.form input,.form textarea{width:100%;background:transparent;color:var(--fg);border:0;border-bottom:2px solid var(--line);
+  padding:10px 0;font:inherit;font-size:clamp(18px,1.5vw,22px);outline:none;border-radius:0;transition:border-color .2s;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--fg)}
+.form .hp{display:none}
+.send{display:flex;align-items:center;gap:19px;flex-wrap:wrap}
+.status{margin:0;color:var(--fg2);font-size:15px}
+.form-note{margin:18px 0 0;font-size:14px}
+.direct{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 25px;margin-top:clamp(42px,5.28vw,70px);padding-top:21px;border-top:1px solid var(--line);
+  font-size:clamp(17px,1.4vw,21px);font-weight:700}
+.direct .kicker{color:var(--fg2)}
+.direct a:hover{opacity:.75}
+
+/* footer */
+.foot{display:grid;grid-template-columns:1fr auto;gap:19px 35px;align-items:end;padding:clamp(35px,4.4vw,63px) var(--pad) 26px;border-top:1px solid var(--line);margin-top:clamp(18px,2.64vw,35px)}
+.home .foot{margin-top:0}
+.foot .brand{font-size:clamp(18px,2vw,30px);letter-spacing:.14em}
+.foot nav{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:flex-end}
+.foot nav a,.foot .meta{text-transform:uppercase;letter-spacing:.05em;font-size:13px;font-weight:700}
+.foot nav a:hover,.foot .meta a:hover{opacity:.75}
+.foot .meta{grid-column:1/-1;display:flex;justify-content:space-between;gap:18px;color:var(--fg2);flex-wrap:wrap}
+.foot .meta a{color:var(--fg)}
+.foot .contact{display:flex;align-items:baseline;gap:14px;margin:0}
+.foot .contact a{text-transform:none;font-weight:500;font-size:15px;letter-spacing:.02em}
+
+/* wobble filters live in an invisible svg */
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+/* company name: letters write in one by one, then the name keeps wobbling */
+.reel .name{display:inline-block}
+.reel .name span{display:inline-block;opacity:0;transform:translateY(.22em);filter:blur(8px);
+  animation:letter .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 55ms + .25s)}
+@keyframes letter{to{opacity:1;transform:none;filter:none}}
+
+/* game: "The Producer", an intermission at the bottom of the home page */
+.game{position:relative;height:clamp(230px,24vw,340px);margin-top:clamp(6px,.7vw,12px);border-top:1px solid var(--line);
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;overflow:hidden;background:#0c0c0b}
+.game canvas{position:absolute;inset:0;width:100%;height:100%}
+.game-title,.game-score{position:absolute;top:20px;z-index:2;margin:0}
+.game-title{left:var(--pad);color:var(--fg2)}
+.game-score{left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:3px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.game-score .lbl{font-size:10.5px;color:var(--fg2)}
+.game-score .money{font-size:18px;line-height:1;letter-spacing:.01em}
+.game-score{opacity:0;transition:opacity .4s}
+.game.started .game-score{opacity:1}   /* hidden on the start screen, shown after Play */
+.game.unlock .game-score,.game.ended .game-score,.game.ended .game-title{opacity:0}   /* not behind the unlock card or the end screens */
+@media (max-width:760px){.game.ended .game-sound{opacity:0;pointer-events:none}}
+.game-msg{position:absolute;inset:0 0 18% 0;z-index:2;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;pointer-events:none;padding:0 var(--pad)}
+.game-msg:empty{display:none}
+.game-msg strong{display:inline-block;font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.6vw,60px);line-height:.95;letter-spacing:.01em}
+.game-msg span{text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:clamp(11px,.9vw,13px);color:var(--fg2)}
+.game-msg strong{color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.reel .name span{animation:none;opacity:1;transform:none;filter:none}}
+
+.game.playing{touch-action:none}
+.game-msg.level strong{color:var(--missing)}
+.game-msg.over,.game-msg.credits{pointer-events:auto;background:rgba(12,12,11,.72)}
+.game-msg.credits{inset:0;align-content:center;gap:10px}
+.game-form{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:center;margin-top:6px}
+.game-name{background:transparent;border:0;border-bottom:2px solid var(--fg);color:var(--fg);font:inherit;font-weight:700;
+  font-size:clamp(16px,1.4vw,20px);text-transform:uppercase;letter-spacing:.06em;padding:6px 2px;width:min(60vw,320px);outline:none;border-radius:0}
+.game-name::placeholder{color:var(--fg2);text-transform:none;letter-spacing:0;font-weight:400}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:3px;width:min(92vw,640px);text-align:left;font-size:clamp(13px,1vw,15px)}
+.board li{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:14px;align-items:baseline}
+.board b{color:var(--fg2)}
+.board em{font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.board i{font-style:normal;color:var(--fg2);font-size:.85em}
+.board span{font-weight:700;font-variant-numeric:tabular-nums;color:var(--fg);text-transform:none;letter-spacing:0;font-size:1em}
+.board li.me em,.board li.me span{color:var(--missing)}
+.board li:nth-child(n+9){display:none}
+@media (max-width:760px){.board li:nth-child(n+6){display:none}.board i{display:none}.board li{grid-template-columns:2em 1fr auto}}
+
+.game-msg .go{color:var(--fg)}
+.btn.ghost{border-color:var(--fg2);color:var(--fg2)}
+.btn.ghost:hover{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.pads{position:absolute;left:0;right:0;bottom:10px;z-index:3;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none}
+/* phones: a control band under the ground, so the buttons never cover the producer */
+@media (pointer:coarse){
+  .game{height:calc(clamp(230px,24vw,340px) + 66px)}
+  .game canvas{inset:0 0 66px 0;height:calc(100% - 66px)}
+}
+.pads button{pointer-events:auto;font:inherit;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);
+  background:rgba(236,234,226,.1);border:1.5px solid rgba(236,234,226,.5);border-radius:999px;padding:12px 22px;touch-action:none;-webkit-tap-highlight-color:transparent}
+.pads button:active{background:rgba(236,234,226,.3)}
+.pads{opacity:0;transition:opacity .4s}.pads button{pointer-events:none}
+.game.started .pads{opacity:1}.game.started .pads button{pointer-events:auto}   /* 30 Dec 2026: phone buttons only once the game has started */
+
+.player video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.player-cap{position:absolute;left:0;top:calc(100% + 10px);margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fg2)}
+.synopsis + .synopsis{margin-top:1em}
+
+/* preview bar (removed at launch) */
+.preview{position:fixed;left:12px;bottom:12px;z-index:50;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:calc(100% - 24px);
+  background:rgba(12,12,11,.92);border:1px solid var(--line);padding:9px 13px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2)}
+.preview b{color:var(--missing);font-weight:700}
+.preview a:hover{color:var(--fg)}
+
+@media (max-width:900px){
+  .wins{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .nav{padding:18px var(--pad);flex-direction:column;align-items:flex-start;gap:10px}
+  .home .nav{align-items:center}
+  .home .nav nav{justify-content:center}
+  .home .nav .brand{display:none}
+  .nav nav{justify-content:flex-start;gap:10px 18px}
+  .nav nav a{font-size:13px}
+  .page{padding-top:104px}
+  .stills{grid-template-columns:1fr}
+  .wins{grid-template-columns:1fr}
+  .row{aspect-ratio:16/9}   /* 30 Dec 2026: taller strips on phones, the loops cropped at the sides (centre kept) */
+  .row h2{font-size:22px}
+  .row h2.long{font-size:17px;max-width:none}
+  .row .kicker{font-size:10px;max-width:none}
+  .row .kicker .fest{display:none}   /* 30 Dec 2026: on phones the line stops at the award */
+  .row .label{gap:6px}
+  .form{grid-template-columns:1fr}
+  .crew div{grid-template-columns:8em 1fr}
+  .foot{grid-template-columns:1fr}
+  .foot nav{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.cue{animation:none}.row video,.row img{transition:none}}
+
+/* game: money is yellow (score, game over, credits) */
+.game .money{color:var(--pop,#FFC857);font-weight:700}
+.game-msg .money{color:var(--pop,#FFC857)}
+
+/* game: end screen. Big money in gold with the same waves of light as the awards, and what killed you */
+.game-msg .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px clamp(18px,2.6vw,40px);margin:2px 0 4px}
+.game-msg .end-money{display:grid;justify-items:center;gap:4px}
+.game-msg .money.big{font-size:clamp(30px,4vw,58px);line-height:1;font-weight:700;letter-spacing:.01em;color:#E9BE52;
+  background-image:linear-gradient(135deg,rgba(255,255,255,0) 0%,rgba(255,250,232,0) 30%,#FFFFFF 50%,rgba(255,250,232,0) 70%,rgba(255,255,255,0) 100%),
+    linear-gradient(180deg,#FFF0B3 0%,#F2C94C 32%,#B5852A 56%,#F6D77A 78%,#D9A53B 100%);
+  background-size:220px 100%,100% 100%;background-repeat:repeat-x,no-repeat;background-position:0 0,0 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 10px rgba(255,190,60,.35));animation:goldwave .7s linear infinite}
+@keyframes goldwave{to{background-position:220px 0,0 0}}
+@media (prefers-reduced-motion:reduce){.game-msg .money.big{animation:none}}
+.game-msg.over{inset:0}
+.game-msg .cause{display:flex;align-items:center;gap:16px;max-width:340px;text-align:left;animation:causepop .6s cubic-bezier(.2,1.5,.4,1) .2s both}
+@keyframes causepop{from{opacity:0;transform:scale(.55) rotate(-4deg)}to{opacity:1;transform:none}}
+.game-msg .cause i{display:block;flex:none;animation:sway 2.6s ease-in-out .8s infinite alternate;transform-origin:50% 90%}
+.game-msg .cause canvas{position:static;inset:auto;display:block;height:clamp(84px,8.6vw,124px);width:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.game-msg .cause p{margin:0;font-size:clamp(11px,.9vw,13px);font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3;color:var(--fg2)}
+.game-msg .cause p b{display:block;margin-top:4px;color:var(--fg);font-size:clamp(18px,1.9vw,27px);letter-spacing:.01em;line-height:1.05}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){.game-msg .cause,.game-msg .cause i{animation:none}}
+@media (max-width:760px){.game-msg.over{gap:8px;inset:0 0 66px 0}.game-msg .cause p b{font-size:15px}.game-msg.over strong{font-size:20px}.game-msg .money.big{font-size:24px}.game-msg .end{gap:6px 14px;margin:0}.game-msg .end-money span{display:none}.game-msg .cause canvas{height:48px}.game-msg .cause{max-width:220px;gap:10px}.game-msg .cause p{font-size:9.5px}.game-msg.over .game-name{width:44vw;font-size:14px}.game-msg.over .game-form{gap:8px}}
+
+/* game: Play button */
+:root{--pop:#FFC857}
+.game-msg .play{pointer-events:auto;display:inline-flex;align-items:center;gap:.55em;margin:8px 0 4px;padding:.72em 1.55em .68em 1.3em;border:0;border-radius:0;
+  background:var(--pop);color:#111110;font:inherit;font-weight:700;font-size:clamp(15px,1.35vw,20px);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+  animation:pop 1.9s ease-out infinite;transition:transform .15s ease}
+.game-msg .play i{width:0;height:0;border-left:.7em solid currentColor;border-top:.42em solid transparent;border-bottom:.42em solid transparent}
+.game-msg .play:hover{transform:scale(1.06)}
+.game-msg .play:active{transform:scale(.96)}
+.game-msg .play:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+@keyframes pop{0%{box-shadow:0 0 0 0 rgba(255,200,87,.6)}75%,100%{box-shadow:0 0 0 18px rgba(255,200,87,0)}}
+@media (prefers-reduced-motion:reduce){.game-msg .play{animation:none}}
+
+/* game: level-up card (budget in yellow, level name under it) and the sound switch */
+/* control icons: key caps, a mouse with the button to press in yellow, Edo's sprites */
+.game-msg .keys,.game-hint .keys{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45em;max-width:640px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:clamp(12px,1vw,15px);line-height:1.2;color:var(--fg2)}
+.game-msg .keys b,.game-hint .keys b{color:var(--fg)}
+.game-msg kbd,.game-hint kbd{display:inline-block;min-width:2em;padding:.36em .62em .3em;border:1.5px solid var(--fg);border-radius:5px;box-shadow:0 2px 0 var(--fg2);font:inherit;line-height:1;color:var(--fg);text-align:center;background:rgba(236,234,226,.06)}
+.game-msg .ico.mouse,.game-hint .ico.mouse{width:1.2em;height:1.75em;color:var(--fg);flex:none}
+.game-msg .ico.pic,.game-hint .ico.pic{width:auto;flex:none}
+.game-msg span .money{letter-spacing:.12em}
+@media (max-width:760px){.game-msg .keys,.game-hint .keys{font-size:11px;gap:.4em}
+  .game-msg.start,.game-msg.level{padding-left:84px;padding-right:16px}}   /* phones: clear of the producer on the left */
+.game-msg .sub{font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(14px,1.5vw,24px);line-height:1.1;color:var(--fg);margin-top:-4px}
+.game-sound{position:absolute;z-index:3;right:var(--pad);top:18px;margin:0;padding:4px 0;background:none;border:0;cursor:pointer;color:var(--fg2);font-family:inherit}
+.game-sound{opacity:0;pointer-events:none;transition:opacity .4s,color .2s}
+.game.started .game-sound{opacity:1;pointer-events:auto}   /* 30 Dec 2026: shows up once the game has started */
+.game-hint{position:absolute;inset:0 0 18% 0;z-index:2;display:grid;place-content:center;pointer-events:none;opacity:0;padding:0 var(--pad);text-align:center}
+.game-hint.on{opacity:1;transition:opacity .3s}
+.game-hint.on.off{opacity:0;transition:opacity .9s}
+.game-sound:hover{color:var(--fg)}
+.game-sound[aria-pressed=false]{text-decoration:line-through;text-decoration-thickness:2px}
+@media (max-width:1100px){.list.q li{white-space:normal}}
+
+/* dark islands: the reel, the film strips, the game, the preview bar and the menu over the reel keep light text on any page colour */
+.reel,.row,.game,.preview,.home .nav{--bg:#111110;--fg:#ECEAE2;--fg2:#9A988E;--line:#2E2E2B;--missing:#FFC857;color:var(--fg)}
+.player .ph{--missing:#FFC857}
+
+/* 30 Dec 2026: no game on phones (unplayable there); game.js stops before starting */
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){.game{display:none}}
