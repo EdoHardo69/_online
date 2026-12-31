@@ -65,7 +65,7 @@
   //      Plain background-position (repeating band), so it works in every browser. ~30 updates a second, visible awards only.
   var golds = [].slice.call(document.querySelectorAll(".wins b"));
   if (golds.length && !reduceMotion) (function () {
-    var PERIOD = .7, SPEED = 0, SPACING = 220, t0 = 0, last = 0;
+    var PERIOD = 5, SPEED = 0, SPACING = 220, t0 = 0, last = 0;   // 31 Dec 2026: one wave every 5 s (was 0.7 s)
     function setup() {
       SPEED = .3 * (window.innerWidth + 1040) / 2.4;      // 0.3 x the previous speed
       SPACING = SPEED * PERIOD;                            // distance between two waves
@@ -83,8 +83,8 @@
         var off = ((front - r.left - SPACING / 2) % SPACING + SPACING) % SPACING;
         b.style.backgroundPosition = off.toFixed(1) + "px 0,0 0";
         var d = ((r.left + r.width / 2 - front) % SPACING + SPACING) % SPACING; d = Math.min(d, SPACING - d);
-        var k = Math.max(0, 1 - d / (SPACING * .38)); k = k * k * (3 - 2 * k);
-        b.style.filter = "drop-shadow(0 0 " + (7 + 8 * k).toFixed(1) + "px rgba(255,200,80," + (.28 + .5 * k).toFixed(2) + "))";
+        var k = Math.max(0, 1 - d / 140); k = k * k * (3 - 2 * k);
+        b.style.filter = "drop-shadow(0 0 " + (4 + 3 * k).toFixed(1) + "px rgba(255,200,80," + (.12 + .16 * k).toFixed(2) + "))";
       });
     }
     setup();
